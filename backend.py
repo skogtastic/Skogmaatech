@@ -62,7 +62,7 @@ def generate_seo_summary(df: pd.DataFrame) -> dict:
     missing_titles = duplicate_titles = long_titles = short_titles = 0
     if "title" in df.columns:
         t = df["title"].astype(str).str.strip()
-        missing_titles   = int((t == "") | df["title"].isna()).sum() if "title" in df.columns else 0
+        missing_titles   = int(((t == "") | df["title"].isna()).sum())
         filled = t[t != ""]
         duplicate_titles = int(filled.duplicated().sum())
     if "title_length" in df.columns:
